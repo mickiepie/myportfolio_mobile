@@ -5,6 +5,7 @@ import 'package:myportfolio_mobile/screens/project_list_screen.dart';
 import 'package:myportfolio_mobile/services/auth_state.dart';
 import 'package:myportfolio_mobile/widgets/auth_guard.dart';
 import 'package:provider/provider.dart';
+import 'package:myportfolio_mobile/screens/experience_list_screen.dart';
 
 class ItemHomepage {
   final String name;
@@ -54,6 +55,13 @@ class ItemCard extends StatelessWidget {
               context,
               MaterialPageRoute(
                 builder: (context) => const ExperienceFormPage(),
+              ),
+            );
+          } else if (item.name == "Lihat Pengalaman") {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ExperienceListScreen(),
               ),
             );
           } else if (item.name == "Logout") {

@@ -54,16 +54,34 @@ class ApiClient {
     return Project.fromJson(decoded);
   }
 
-  Future<List<Experience>> getExperiences() async {
+  Future<List<Experience>> getExperiences({String? token}) async {
+    final headers = <String, String>{'Accept': 'application/json'};
+    if (token != null && token.isNotEmpty) {
+      headers['Authorization'] = 'Token $token';
+    }
+
     final response = await _client.get(
       _uri('/api/v1/experiences/'),
-      headers: const {'Accept': 'application/json'},
+      headers: headers,
     );
     _ensureSuccess(response);
     final decoded = jsonDecode(response.body) as List<dynamic>;
     return decoded
         .map((item) => Experience.fromJson(item as Map<String, dynamic>))
         .toList();
+  }
+
+  Future<Experience> toggleExperienceStar(
+    String experienceId, {
+    required String token,
+  }) async {
+    final response = await _client.post(
+      _uri('/api/v1/experiences/$experienceId/star/'),
+      headers: {'Accept': 'application/json', 'Authorization': 'Token $token'},
+    );
+    _ensureSuccess(response);
+    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    return Experience.fromJson(decoded);
   }
 
   Future<Experience> createExperience(

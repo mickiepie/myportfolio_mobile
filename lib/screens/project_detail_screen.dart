@@ -1,11 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportfolio_mobile/models/project.dart';
 import 'package:myportfolio_mobile/theme/app_theme.dart';
+import 'package:myportfolio_mobile/config.dart';
 
 class ProjectDetailScreen extends StatelessWidget {
   const ProjectDetailScreen({required this.project, super.key});
 
   final Project project;
+
+  String _resolveImageUrl(String url) {
+    if (url.startsWith('/')) {
+      return '$apiBaseUrl$url';
+    }
+    return url;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +28,7 @@ class ProjectDetailScreen extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
                 child: Image.network(
-                  project.thumbnail,
+                  _resolveImageUrl(project.thumbnail),
                   width: double.infinity,
                   height: 200,
                   fit: BoxFit.cover,
